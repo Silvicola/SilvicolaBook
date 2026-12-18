@@ -62,6 +62,7 @@ examples/cover.tex             最小封面示例
 examples/themes.tex            八套主题封面示例
 examples/make-theme-covers.tex 生成 figures/Ch2/theme-covers.pdf 的源文件
 docs/images/                   README 预览图
+licenses/                      LPPL 1.3c 与 CC BY 4.0 协议全文
 README.md
 LICENSE
 ```
@@ -100,4 +101,8 @@ LICENSE
 
 ## 许可证
 
-本项目采用 MIT 许可证，详见 [LICENSE](LICENSE)。
+本项目按文件类型采用双重许可，详见 [LICENSE](LICENSE)：
+
+- **LaTeX 文档类与构建代码**（`silvicolabook.cls`、`main.tex`、`build.bat`、`examples/`）：[LaTeX Project Public License 1.3c](licenses/LPPL-1.3c.txt) 或更新版本，维护者 Silvicola。
+- **教程文档、插图与成品 PDF**（`chapters/`、`README.md`、`docs/`、`assets/`、`figures/Ch2/theme-covers.pdf`、`main.pdf`）：[Creative Commons Attribution 4.0 International](licenses/CC-BY-4.0.txt)（CC BY 4.0），使用时请署名 Silvicola 并注明是否修改。
+- 字体文件未随仓库分发，所引用的字体遵循各自原有许可。

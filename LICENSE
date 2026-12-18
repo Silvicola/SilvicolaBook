@@ -1,21 +1,43 @@
-MIT License
-
+SilvicolaBook 1.0 beta 许可说明
 Copyright (c) 2026 Silvicola
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+本项目按文件类型采用双重许可（dual licensing）：
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+一、LaTeX 文档类与构建代码 —— LaTeX Project Public License 1.3c 或更新版本
+  适用文件：
+    silvicolabook.cls
+    main.tex
+    build.bat
+    examples/*.tex
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+  本作品可在 LaTeX Project Public License 的条款下分发与修改，许可版本为 1.3c
+  或（按你的选择）任何更新版本。协议全文见 licenses/LPPL-1.3c.txt，
+  官方地址 https://www.latex-project.org/lppl/lppl-1-3c/ 。
+
+  This work may be distributed and/or modified under the conditions of the
+  LaTeX Project Public License, either version 1.3c of this license or (at your
+  option) any later version.
+
+  This work has the LPPL maintenance status `maintained'.
+  The Current Maintainer of this work is Silvicola.
+
+  This work consists of silvicolabook.cls, main.tex, build.bat, examples/ and
+  examples/make-theme-covers.tex.
+
+二、教程文档、插图与成品 PDF —— Creative Commons Attribution 4.0 International (CC BY 4.0)
+  适用文件：
+    chapters/**
+    README.md
+    docs/**
+    assets/**
+    figures/Ch2/theme-covers.pdf
+    main.pdf
+
+  你可以复制、分发、改编与商业使用上述内容，须保留适当的署名（Silvicola ·
+  SilvicolaBook 书籍模板教程）、附上协议链接并注明是否做过修改。协议全文见
+  licenses/CC-BY-4.0.txt，官方地址 https://creativecommons.org/licenses/by/4.0/ 。
+
+三、说明
+  - 项目未随仓库分发任何字体文件；所引用的霞鹜文楷、霞鹜新致宋、TeX Gyre、
+    STIX Two Math、Fira Code / Fira Mono 等字体遵循各自原有许可。
+  - 若对某文件同时存在上述两类许可的适用解释，以该文件所在类别的许可为准。

@@ -1,4 +1,6 @@
 @echo off
+REM SilvicolaBook build.bat - LaTeX Project Public License 1.3c or later;
+REM see LICENSE and licenses/LPPL-1.3c.txt. Maintainer: Silvicola.
 REM ============================================================
 REM  silvicola book 一键构建脚本（Windows）
 REM  用法：

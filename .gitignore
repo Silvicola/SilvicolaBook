@@ -12,3 +12,6 @@
 *.fdb_latexmk
 *.xdv
 _minted/
+
+# 设计工具临时文件
+*.miora
