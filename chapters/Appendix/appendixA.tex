@@ -1,0 +1,45 @@
+\chapter{常用积分与恒等式}
+\label{app:integral}
+
+\section{高斯积分}
+
+\begin{equation}
+  \int_{-\infty}^{\infty}\mathrm{e}^{-ax^2}\,\mathrm{d}x=\sqrt{\frac{\pi}{a}},
+  \qquad a>0 .
+\end{equation}
+\begin{equation}
+  \int_{-\infty}^{\infty}x^{2n}\mathrm{e}^{-ax^2}\,\mathrm{d}x
+  =\frac{(2n-1)!!}{2^n a^n}\sqrt{\frac{\pi}{a}} .
+\end{equation}
+
+\section{伽马函数与贝塔函数}
+
+\begin{equation}
+  \Gamma(z)=\int_0^{\infty}t^{z-1}\mathrm{e}^{-t}\,\mathrm{d}t,
+  \qquad \Gamma(z+1)=z\Gamma(z) .
+\end{equation}
+\begin{equation}
+  B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}
+  =\int_0^1 t^{p-1}(1-t)^{q-1}\,\mathrm{d}t .
+\end{equation}
+
+\section{常用傅里叶变换}
+
+\begin{equation}
+  \int_{-\infty}^{\infty}\mathrm{e}^{-a|x|}\mathrm{e}^{-\mathrm{i}kx}\,\mathrm{d}x
+  =\frac{2a}{a^2+k^2},\qquad a>0 .
+\end{equation}
+\begin{equation}
+  \int_{-\infty}^{\infty}\mathrm{e}^{-ax^2}\mathrm{e}^{-\mathrm{i}kx}\,\mathrm{d}x
+  =\sqrt{\frac{\pi}{a}}\,\mathrm{e}^{-k^2/(4a)} .
+\end{equation}
+
+\section{分部积分与斯特林公式}
+
+\begin{equation}
+  \int u\,\mathrm{d}v=uv-\int v\,\mathrm{d}u .
+\end{equation}
+当 $n\gg 1$ 时，
+\begin{equation}
+  n!\sim\sqrt{2\pi n}\left(\frac{n}{\mathrm{e}}\right)^n .
+\end{equation}

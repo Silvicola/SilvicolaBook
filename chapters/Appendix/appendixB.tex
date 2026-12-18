@@ -1,0 +1,43 @@
+\chapter{矢量分析公式}
+\label{app:vector}
+
+\section{梯度、散度与旋度}
+
+\begin{align}
+  \nabla\cdot(\varphi\mathbf{A})
+    &=\nabla\varphi\cdot\mathbf{A}+\varphi\,\nabla\cdot\mathbf{A},\\
+  \nabla\times(\varphi\mathbf{A})
+    &=\nabla\varphi\times\mathbf{A}+\varphi\,\nabla\times\mathbf{A},\\
+  \nabla\cdot(\mathbf{A}\times\mathbf{B})
+    &=\mathbf{B}\cdot(\nabla\times\mathbf{A})
+      -\mathbf{A}\cdot(\nabla\times\mathbf{B}).
+\end{align}
+
+\section{二阶恒等式}
+
+\begin{equation}
+  \nabla\cdot(\nabla\times\mathbf{A})=0,\qquad
+  \nabla\times(\nabla\varphi)=0 .
+\end{equation}
+\begin{equation}
+  \nabla\times(\nabla\times\mathbf{A})
+  =\nabla(\nabla\cdot\mathbf{A})-\nabla^2\mathbf{A} .
+\end{equation}
+
+\section{积分定理}
+
+高斯定理与斯托克斯定理分别写作
+\begin{equation}
+  \int_V\nabla\cdot\mathbf{A}\,\mathrm{d}V
+  =\oint_{\partial V}\mathbf{A}\cdot\mathrm{d}\mathbf{S},
+\end{equation}
+\begin{equation}
+  \int_S(\nabla\times\mathbf{A})\cdot\mathrm{d}\mathbf{S}
+  =\oint_{\partial S}\mathbf{A}\cdot\mathrm{d}\mathbf{l} .
+\end{equation}
+格林第一恒等式为
+\begin{equation}
+  \int_V\left(\varphi\nabla^2\psi
+  +\nabla\varphi\cdot\nabla\psi\right)\mathrm{d}V
+  =\oint_{\partial V}\varphi\frac{\partial\psi}{\partial n}\,\mathrm{d}S .
+\end{equation}

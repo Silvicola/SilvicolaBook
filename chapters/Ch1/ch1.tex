@@ -1,0 +1,102 @@
+\chapter{模板总览与快速开始}
+\label{chap:overview}
+
+\texttt{silvicolabook} 是一套面向中文理工科书籍的 \LaTeX{} 文档类。它基于 \texttt{ctexbook} 封装，提供封面与封底、前言、目录、部分页、章首页、页眉页脚、定理环境、摘要框、代码框、列表、高亮与智能引用等一整套版式构件，并用八套莫兰迪主题统一色彩。
+
+\section{设计理念与文件结构}
+
+\subsection{目录结构}
+
+模板的目录结构如下：
+
+\begin{itemize}
+  \item \texttt{silvicolabook.cls}：文档类，承载全部版式与命令；
+  \item \texttt{main.tex}：主文件，默认 A4 开本（含 \texttt{oneside} 单面排版；加 \texttt{b5paper} 即切到 B5 开本）；
+  \item \texttt{chapters/}：按章拆分的前言、正文与附录源文件；
+  \item \texttt{assets/}：封面与封底插图资源；
+  \item \texttt{figures/}：章内插图，如第二章的八套主题封面图；
+  \item \texttt{examples/}：最小封面示例与八套主题封面示例；
+  \item \texttt{build.bat}：一键三遍编译脚本。
+\end{itemize}
+
+\subsection{编译方式}
+
+模板使用 XeLaTeX 编译，代码框依赖 minted，因此需要带 \texttt{-shell-escape} 参数，并保证 PATH 中能找到 \texttt{pygmentize}。在项目根目录运行 \texttt{build.bat} 即可连续编译三遍；运行 \texttt{build.bat clean} 会先清理辅助文件再编译。也可以手动执行 \texttt{xelatex -shell-escape main.tex} 并连续运行三遍。
+
+\begin{maccode}[code lang=latex, code title=主文件最小示例]
+\documentclass[oneside]{silvicolabook}
+
+\SilvicolaSetup{
+  title={SilvicolaBook\\ 书籍模板教程},
+  subtitle={A Guide to the SilvicolaBook LaTeX Class},
+  author={Silvicola}
+}
+
+\begin{document}
+\SilvicolaFrontCover
+\frontmatter
+\input{chapters/Preface/preface}
+\tableofcontents
+\SilvicolaBlankPage
+\mainmatter
+\part{模板介绍}
+\begin{partintro}
+本部分介绍模板的版式与用法。
+\end{partintro}
+\input{chapters/Ch1/ch1}
+\appendix
+\input{chapters/Appendix/appendixA}
+\backmatter
+\SilvicolaBackCover
+\end{document}
+\end{maccode}
+
+\section{封面与封底}
+
+封面与封底完全由 TikZ 绘制，配色、纹理与装饰图案随 \texttt{theme} 选项切换。相关命令如下：
+\begin{itemize}
+  \item \texttt{\textbackslash SilvicolaFrontCover}：输出封面；
+  \item \texttt{\textbackslash SilvicolaBackCover}：输出封底；
+  \item \texttt{\textbackslash SilvicolaCovers}：依次输出封面与封底。
+\end{itemize}
+公开接口只有三个文本字段：
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+字段 & 含义 & 说明 \\
+\midrule
+\texttt{title} & 中文书名 & 可用 \texttt{\textbackslash\textbackslash} 分成两行 \\
+\texttt{subtitle} & 英文副标题 & 斜体排在封面中部 \\
+\texttt{author} & 作者 & 排在封面与封底 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+主题既可以在文档类选项中指定，也可以在正文中随时切换：
+
+\begin{maccode}[code lang=latex, code title=切换主题]
+\documentclass[oneside,theme=blue]{silvicolabook}
+\SilvicolaTheme{slate}
+\SilvicolaTheme{mocha}
+\end{maccode}
+
+\section{页面与版式}
+
+\subsection{纸张、版心与字号}
+
+模板默认使用 A4 开本、11pt 正文，版心左右各留 26\,mm、上 32\,mm、下 26\,mm。文档类选项加 \texttt{b5paper} 可切换到 B5 开本与 10pt 正文，版心左右各留 20\,mm、上 28\,mm、下 22\,mm。正文段落首行缩进两字符（\texttt{2em}），标题之后的第一个段落同样缩进；前言与部分页导语等居中文本块不缩进。页眉、页脚与目录宽度随版心自动调整。
+
+\subsection{前置部分与正文}
+
+前置部分依次为封面、前言、目录，之后由 \texttt{\textbackslash SilvicolaBlankPage} 插入一张无页码的空白页，再进入正文。前言与目录不显示页眉页脚；正文页页眉无横线，奇数页右侧显示章号与章名，偶数页左侧显示节号与节名，页脚居中显示页码；章、附录与部分页首页不显示页眉。
+
+\section{常见问题}
+
+\subsection{目录只显示到节}
+
+目录深度由 \texttt{tocdepth} 控制，本模板固定为 1，只列出部分、章与节三级；小节与子小节只在正文中出现。
+
+\subsection{代码框报错}
+
+若出现 minted 相关报错，检查是否使用了 \texttt{-shell-escape}，以及 \texttt{pygmentize} 是否在 PATH 中。首次编译代码框可能显示占位符，连续编译两到三遍即可稳定。

@@ -1,0 +1,185 @@
+\chapter{环境与命令手册}
+\label{chap:manual}
+
+本章按类别列出模板提供的环境与命令，并给出可直接复制的示例。示例中出现的定义、定理与代码框本身就是模板效果的演示。
+
+\section{定理类环境}
+
+\subsection{九类定理环境}
+
+模板提供定义、定理、引理、推论、命题、性质、例题、实验、习题九类环境，各自独立计数器并按章编号，外观为彩色圆角框加圆徽与标题牌，例题与习题使用点横虚线框。
+
+\begin{definition}[泛函的变分]
+设 $J[y]$ 是定义在函数空间上的泛函，若存在线性泛函 $\delta J[y]$ 使得
+\begin{equation}
+  J[y+\delta y]-J[y]=\delta J[y]+\text{高阶小量},
+\end{equation}
+则称 $\delta J[y]$ 为 $J$ 在 $y$ 处的一阶变分。
+\end{definition}
+
+\begin{theorem}[欧拉-拉格朗日方程]\label{thm:el-manual}
+若 $L$ 关于各阶导数的偏导连续，且 $y$ 使泛函 $J[y]$ 取驻值，则 $y$ 满足欧拉-拉格朗日方程。
+\end{theorem}
+
+\begin{proof}
+由一阶变分为零，逐项整理变分系数即得。
+\end{proof}
+
+\begin{example}[最速降线]\label{ex:brachistochrone-manual}
+取 $L=\sqrt{(1+y'^2)/(2gy)}$，由 \cref{thm:el-manual} 可得摆线解。
+\end{example}
+
+\begin{note}
+由 \cref{ex:brachistochrone-manual} 可见，定理的条件需要偏导数连续作保障。
+\end{note}
+
+\begin{lemma}[变分的线性性]
+变分算子 $\delta$ 与积分、求导均可交换次序。
+\end{lemma}
+
+\begin{corollary}
+驻值路径上的作用量一阶变分为零。
+\end{corollary}
+
+\begin{proposition}
+拉格朗日量与哈密顿量在勒让德变换下等价。
+\end{proposition}
+
+\begin{property}[对称性]
+作用量的连续对称性对应守恒量。
+\end{property}
+
+\begin{experiment}[单摆周期]
+改变摆长测量周期，验证 $T=2\pi\sqrt{l/g}$。
+\end{experiment}
+
+\begin{exercise}
+求均匀重力场中质点沿直线下落的作用量。
+\end{exercise}
+
+\subsection{证明、解答与注}
+
+证明与解答为无框标签式，标签前有对号圆图标；注为行内标签式，标签前有指纹图标。三者都可用 \texttt{\textbackslash cref} 引用。
+
+\begin{solution}
+代入 $L=\tfrac12 m\dot x^2$ 积分即得。
+\end{solution}
+
+\section{摘要框与代码框}
+
+\subsection{摘要框}
+
+摘要框 \texttt{ancientbox} 带四角装饰花边，可选项为装饰尺寸、装饰颜色与内部辅助框：
+
+\begin{ancientbox}[size deco=1.2cm, color deco=black]
+本章演示旧模板移植过来的摘要框、代码框与文本高亮功能。
+\end{ancientbox}
+
+\subsection{代码框}
+
+代码框 \texttt{maccode} 使用 minted 高亮，支持 \texttt{code lang}、\texttt{code title}、\texttt{code label} 与 \texttt{code options} 四个键。右上角语言图标按语言区分：C、C++、Python、HTML、CSS、JavaScript、TypeScript、Rust、SQL 使用 phosphoricons 的 duotone 文档图标，LaTeX 使用 devicon 的 \texttt{latex-plain} 字形，Java 使用 Bootstrap Icons 的 \texttt{filetype-java}，未知语言回退为通用文件图标。
+
+\begin{maccode}[code lang=python, code title=欧拉-拉格朗日方程的数值积分]
+import numpy as np
+from scipy.integrate import solve_ivp
+
+def euler_lagrange(t, y, m=1.0, k=1.0):
+    q, p = y
+    return [p / m, -k * q]
+
+sol = solve_ivp(euler_lagrange, [0, 10], [1.0, 0.0], rtol=1e-8)
+print(sol.y[:, -1])
+\end{maccode}
+
+\begin{maccode}[code lang=java, code title=Java 示例]
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("hello");
+    }
+}
+\end{maccode}
+
+\section{图表与列表}
+
+\subsection{表格}
+
+表格使用 \texttt{booktabs} 三线表，标题由 \texttt{caption} 设置，风格为居中、小号、加粗标签：
+
+\begin{table}[htbp]
+  \centering
+  \caption{三种力学表述的对照}
+  \begin{tabular}{lll}
+    \toprule
+    表述 & 基本对象 & 运动方程 \\
+    \midrule
+    牛顿 & 力与加速度 & $\vec F=m\vec a$ \\
+    拉格朗日 & 拉格朗日量 $L$ & 欧拉-拉格朗日方程 \\
+    哈密顿 & 哈密顿量 $H$ & 哈密顿正则方程 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{列表}
+
+无序列表使用图标标签，四层分别使用不同图标；有序列表保留默认编号。列表间距已整体收紧：
+
+\begin{itemize}
+  \item 第一层条目：模板总览；
+  \begin{itemize}
+    \item 第二层条目：主题与版式；
+    \begin{itemize}
+      \item 第三层条目：章首页横幅。
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+  \item 准备源文件；
+  \item 运行 \texttt{build.bat}；
+  \item 检查生成的 PDF。
+\end{enumerate}
+
+\section{高亮与智能引用}
+
+行内公式可用荧光笔高亮：\hlformula{yellow}{S[q]=\int L\,\mathrm{d}t}，英文文字可用 \HighlightText[bg=silvhlyellow]{variational principle} 标注。英文与中文并列与区间引用由 cleveref 处理，例如 \cref{thm:el-manual,ex:brachistochrone-manual}。
+
+\section{选项速查}
+
+文档类选项与含义如下：
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+选项 & 默认值 & 说明 \\
+\midrule
+\texttt{a4paper} / \texttt{b5paper} & \texttt{a4paper} & A4（11pt）或 B5（10pt）开本 \\
+\texttt{theme=} & \texttt{blue} & 主题名，可选八套莫兰迪主题 \\
+\texttt{icons=} & \texttt{true} & 图标总开关（标题、定理框与提示环境图标） \\
+\texttt{hyperlinks=} & \texttt{true} & 链接与 PDF 书签 \\
+\texttt{linkcolor=} & \texttt{6C7D91} & 链接颜色，十六进制 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{结构命令速查}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+命令或环境 & 作用 \\
+\midrule
+\texttt{\textbackslash SilvicolaSetup\{...\}} & 设置书名、英文副标题、作者三个字段 \\
+\texttt{\textbackslash SilvicolaFrontCover} & 输出封面 \\
+\texttt{\textbackslash SilvicolaBackCover} & 输出封底 \\
+\texttt{\textbackslash SilvicolaCovers} & 依次输出封面与封底 \\
+\texttt{\textbackslash SilvicolaTheme\{...\}} & 切换主题，可在正文中反复调用 \\
+\texttt{\textbackslash SilvicolaBlankPage} & 插入无页码空白页（目录与正文之间） \\
+\texttt{\textbackslash frontmatter} / \texttt{\textbackslash mainmatter} & 前置部分与正文分界，控制页码与页眉页脚 \\
+\texttt{\textbackslash appendix} / \texttt{\textbackslash backmatter} & 开始附录与后置部分 \\
+\texttt{\textbackslash part\{标题\}} & 输出部分页，可在后接 \texttt{partintro} 环境给导语 \\
+\texttt{preface} 环境 & 输出前言页与居中文本块，不编入目录 \\
+\texttt{partintro} 环境 & 部分页大标题下方的导语，可选 \\
+\texttt{\textbackslash cref\{标签\}} & cleveref 智能引用，自动带类别名 \\
+\bottomrule
+\end{tabular}
+\end{center}

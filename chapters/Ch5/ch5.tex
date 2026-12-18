@@ -1,0 +1,146 @@
+\chapter{物理（测试）}
+\label{chap:physics-test}
+
+本章用于测试模板在物理内容下的版式效果，涵盖经典力学、电磁学与量子力学初步。
+
+\section{经典力学}
+
+\subsection{牛顿运动定律}
+
+质点在合外力作用下的运动满足
+\begin{equation}
+  \vec F=\frac{\mathrm{d}\vec p}{\mathrm{d}t}=m\vec a .
+\end{equation}
+在直角坐标系中，三维运动可分解为三个相互独立的分量方程。
+
+\subsection{拉格朗日方程}
+
+引入拉格朗日量 $L=T-V$，对保守系统，真实运动使作用量取驻值：
+\begin{equation}
+  S=\int_{t_1}^{t_2}L(q,\dot q,t)\,\mathrm{d}t,
+\end{equation}
+由变分原理得到欧拉-拉格朗日方程
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot q_i}
+  -\frac{\partial L}{\partial q_i}=0 .
+\end{equation}
+
+\begin{example}[简谐振子]
+取 $L=\frac12 m\dot x^2-\frac12 kx^2$，代入方程得 $\ddot x+\omega^2x=0$，其中 $\omega=\sqrt{k/m}$。
+\end{example}
+
+\begin{theorem}[诺特定理]\label{thm:noether}
+若拉格朗日量在某连续变换下不变，则对应存在一个守恒量。
+\end{theorem}
+
+\begin{proof}
+将变换的无穷小参数代入作用量的变分，令其为零，并利用运动方程化简即得。
+\end{proof}
+
+\section{电磁学}
+
+\subsection{麦克斯韦方程组}
+
+真空中麦克斯韦方程组的微分形式为
+\begin{align}
+  \nabla\cdot\vec E&=\frac{\rho}{\varepsilon_0},&
+  \nabla\cdot\vec B&=0,\\
+  \nabla\times\vec E&=-\frac{\partial\vec B}{\partial t},&
+  \nabla\times\vec B&=\mu_0\vec J+\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}.
+\end{align}
+
+\subsection{电磁波}
+
+在无源区域，由麦克斯韦方程组可得波动方程
+\begin{equation}
+  \nabla^2\vec E=\mu_0\varepsilon_0\frac{\partial^2\vec E}{\partial t^2},
+\end{equation}
+波速为 $c=1/\sqrt{\mu_0\varepsilon_0}$。平面波解为 $\vec E=\vec E_0\mathrm{e}^{\mathrm{i}(\vec k\cdot\vec r-\omega t)}$，其中 $|\vec k|=\omega/c$。
+
+\section{量子力学初步}
+
+\subsection{薛定谔方程}
+
+含时薛定谔方程为
+\begin{equation}
+  \mathrm{i}\hbar\frac{\partial\Psi}{\partial t}
+  =-\frac{\hbar^2}{2m}\nabla^2\Psi+V(\vec r)\Psi .
+\end{equation}
+对定态解 $\Psi=\psi(\vec r)\mathrm{e}^{-\mathrm{i}Et/\hbar}$，得到定态方程
+\begin{equation}
+  -\frac{\hbar^2}{2m}\nabla^2\psi+V\psi=E\psi .
+\end{equation}
+
+\subsection{一维谐振子}
+
+势能为 $V(x)=\frac12 m\omega^2x^2$，其能级为
+\begin{equation}
+  E_n=\left(n+\frac12\right)\hbar\omega,\qquad n=0,1,2,\dots
+\end{equation}
+
+\begin{definition}[波函数归一化]
+若 $\int_{\mathbb{R}^3}|\psi(\vec r)|^2\,\mathrm{d}^3r=1$，则称 $\psi$ 为归一化波函数。
+\end{definition}
+
+\section{热力学与统计物理}
+
+\subsection{热力学定律}
+
+热力学第一定律为
+\begin{equation}
+  \mathrm{d}U=\delta Q-\delta W,
+\end{equation}
+其中 $\delta W=p\,\mathrm{d}V$ 为体积功。热力学第二定律给出熵的微分关系
+\begin{equation}
+  \mathrm{d}S\ge\frac{\delta Q}{T},
+\end{equation}
+等号在可逆过程中成立，绝热可逆过程为等熵过程。
+
+\subsection{理想气体}
+
+理想气体状态方程为
+\begin{equation}
+  pV=nRT,
+\end{equation}
+其内能仅是温度的函数。单原子理想气体的定容摩尔热容为 $\frac32R$，定压摩尔热容为 $\frac52R$。
+
+\begin{example}[等温膨胀]
+理想气体在温度 $T$ 下由体积 $V_1$ 等温可逆膨胀到 $V_2$，对外做功
+\begin{equation}
+  W=nRT\ln\frac{V_2}{V_1},
+\end{equation}
+内能不变，吸收的热量等于对外做功。
+\end{example}
+
+\begin{property}[能量均分]
+经典统计下，每个平动自由度平均贡献能量 $\frac12k_{\mathrm B}T$。
+\end{property}
+
+\section{光学}
+
+\subsection{几何光学}
+
+光在两种介质界面上的折射满足斯涅耳定律
+\begin{equation}
+  n_1\sin\theta_1=n_2\sin\theta_2 .
+\end{equation}
+薄透镜成像公式为
+\begin{equation}
+  \frac1f=\frac1u+\frac1v,
+\end{equation}
+其中 $u$ 为物距、$v$ 为像距，焦距由透镜材料与曲率半径决定。
+
+\subsection{波动光学}
+
+双缝干涉的明纹条件为
+\begin{equation}
+  d\sin\theta=k\lambda,\qquad k=0,\pm1,\pm2,\dots
+\end{equation}
+单缝夫琅禾费衍射的暗纹条件为
+\begin{equation}
+  a\sin\theta=k\lambda,\qquad k=\pm1,\pm2,\dots
+\end{equation}
+
+\begin{theorem}[巴比涅原理]\label{thm:babinet}
+互补屏在远场产生的衍射光强之和等于自由传播时的光强。
+\end{theorem}

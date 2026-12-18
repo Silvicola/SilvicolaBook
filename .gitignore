@@ -1,0 +1,14 @@
+# WorkBuddy 项目内部数据
+.workbuddy/
+
+# LaTeX 构建中间文件
+*.aux
+*.log
+*.toc
+*.out
+*.listing
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+_minted/

@@ -1,0 +1,64 @@
+% !TeX program = xelatex
+% 编译：直接运行 build.bat（三遍 xelatex -shell-escape main.tex），或手动执行同样命令
+% 代码框使用 minted，必须带 -shell-escape，且 PATH 中需能找到 pygmentize。
+%
+% 文档类选项：
+%   a4paper | b5paper             纸张（默认 a4paper，11pt 正文；b5paper 为 B5，10pt 正文）
+%   theme=blue|slate|sage|lavender|powder|blush|mauve|mocha  封面/封底主题（默认 blue）
+%   icons=true|false              图标总开关
+%   hyperlinks=true|false         链接与 PDF 书签
+%   linkcolor=<HTML hex>          链接颜色，默认 6C7D91
+%
+% 部分页：\part{标题} 后可紧跟 \begin{partintro} 导语 \end{partintro}（可选）
+
+\documentclass[oneside]{silvicolabook}
+
+% 只暴露三个字段：书名、英文副标题、作者
+\SilvicolaSetup{
+  title={SilvicolaBook\\ 书籍模板教程},
+  subtitle={A Guide to the SilvicolaBook LaTeX Class},
+  author={Silvicola}
+}
+
+\begin{document}
+
+% ---------- 封面 ----------
+\SilvicolaFrontCover
+
+% ---------- 目录与前言 ----------
+\frontmatter
+\input{chapters/Preface/preface}
+\tableofcontents
+
+% ---------- 目录与正文之间的空白页 ----------
+\SilvicolaBlankPage
+
+% ---------- 正文 ----------
+\mainmatter
+\part{模板介绍}
+\begin{partintro}
+本部分详细介绍 silvicolabook 文档类的设计、版式构件与全部环境命令，从封面、前言、目录、部分页到章首页与页眉页脚逐一说明，并给出可直接复制的示例。
+\end{partintro}
+\input{chapters/Ch1/ch1}
+\input{chapters/Ch2/ch2}
+\input{chapters/Ch3/ch3}
+
+\part{数学、物理、化学测试}
+\begin{partintro}
+本部分以数学、物理、化学三章作为排版测试，篇幅充足，便于观察页眉、页脚、公式、定理环境与列表在连续页面上的实际效果。
+\end{partintro}
+\input{chapters/Ch4/ch4}
+\input{chapters/Ch5/ch5}
+\input{chapters/Ch6/ch6}
+
+% ---------- 附录 ----------
+\appendix
+\input{chapters/Appendix/appendixA}
+\input{chapters/Appendix/appendixB}
+\input{chapters/Appendix/appendixC}
+
+% ---------- 封底 ----------
+\backmatter
+\SilvicolaBackCover
+
+\end{document}

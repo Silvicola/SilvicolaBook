@@ -1,0 +1,44 @@
+\chapter{特殊函数速查}
+\label{app:special}
+
+\section{勒让德多项式}
+
+前几项为
+\begin{equation}
+  P_0(x)=1,\quad P_1(x)=x,\quad
+  P_2(x)=\tfrac12(3x^2-1),\quad
+  P_3(x)=\tfrac12(5x^3-3x) .
+\end{equation}
+正交关系
+\begin{equation}
+  \int_{-1}^{1}P_l(x)P_{l'}(x)\,\mathrm{d}x=\frac{2}{2l+1}\delta_{ll'} .
+\end{equation}
+
+\section{贝塞尔函数}
+
+贝塞尔方程
+\begin{equation}
+  x^2y''+xy'+(x^2-\nu^2)y=0
+\end{equation}
+的整数阶解 $J_n(x)$ 满足
+\begin{equation}
+  J_n(x)=\sum_{k=0}^{\infty}\frac{(-1)^k}{k!\,\Gamma(k+n+1)}
+  \left(\frac{x}{2}\right)^{2k+n} .
+\end{equation}
+当 $x\gg 1$ 时，
+\begin{equation}
+  J_n(x)\sim\sqrt{\frac{2}{\pi x}}\cos\left(x-\frac{n\pi}{2}-\frac{\pi}{4}\right) .
+\end{equation}
+
+\section{球谐函数}
+
+\begin{equation}
+  Y_l^m(\theta,\varphi)=\sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}\,
+  P_l^m(\cos\theta)\,\mathrm{e}^{\mathrm{i}m\varphi} .
+\end{equation}
+正交归一化条件为
+\begin{equation}
+  \int_0^{2\pi}\int_0^{\pi}
+  Y_l^{m*}(\theta,\varphi)Y_{l'}^{m'}(\theta,\varphi)\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi
+  =\delta_{ll'}\delta_{mm'} .
+\end{equation}

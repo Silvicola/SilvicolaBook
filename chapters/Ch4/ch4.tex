@@ -1,0 +1,150 @@
+\chapter{数学（测试）}
+\label{chap:math-test}
+
+本章用于测试模板在数学内容下的版式效果，涵盖分析、线性代数与概率统计三个方向。
+
+\section{分析基础}
+
+\subsection{极限与连续}
+
+设函数 $f$ 在点 $x_0$ 的某去心邻域内有定义。若对任意 $\varepsilon>0$，存在 $\delta>0$，使得当 $0<|x-x_0|<\delta$ 时恒有
+\begin{equation}
+  |f(x)-A|<\varepsilon,
+\end{equation}
+则称 $A$ 为 $f$ 在 $x_0$ 处的极限，记作 $\lim_{x\to x_0}f(x)=A$。若进一步有 $f(x_0)=A$，则称 $f$ 在 $x_0$ 处连续。
+
+\subsection{微积分基本定理}
+
+若 $f$ 在闭区间 $[a,b]$ 上连续，则其变上限积分
+\begin{equation}
+  \Phi(x)=\int_a^x f(t)\,\mathrm{d}t
+\end{equation}
+在 $[a,b]$ 上可导，且 $\Phi'(x)=f(x)$。由此得到牛顿-莱布尼茨公式
+\begin{equation}
+  \int_a^b f(x)\,\mathrm{d}x=F(b)-F(a),
+\end{equation}
+其中 $F$ 是 $f$ 的任一原函数。
+
+\begin{theorem}[中值定理]\label{thm:mvt}
+若 $f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，则存在 $\xi\in(a,b)$ 使得
+\begin{equation}
+  f'(\xi)=\frac{f(b)-f(a)}{b-a}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+构造辅助函数 $g(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a)$，由罗尔定理即得。
+\end{proof}
+
+\begin{example}[定积分计算]
+由微积分基本定理，$\int_0^1 x^2\,\mathrm{d}x=\frac13$。
+\end{example}
+
+\section{线性代数}
+
+\subsection{矩阵与行列式}
+
+设 $A=(a_{ij})\in\mathbb{R}^{n\times n}$，其行列式可按第一行展开：
+\begin{equation}
+  \det A=\sum_{j=1}^{n}(-1)^{1+j}a_{1j}M_{1j},
+\end{equation}
+其中 $M_{1j}$ 为划去第 $1$ 行第 $j$ 列后的余子式。若 $\det A\neq0$，则 $A$ 可逆。
+
+\subsection{特征值与特征向量}
+
+若存在非零向量 $v$ 与数 $\lambda$ 使得 $Av=\lambda v$，则称 $\lambda$ 为 $A$ 的特征值。特征值满足特征方程
+\begin{equation}
+  \det(A-\lambda I)=0 .
+\end{equation}
+实对称矩阵的特征值均为实数，且不同特征值对应的特征向量相互正交。
+
+\begin{definition}[正定矩阵]
+若对任意非零向量 $x\in\mathbb{R}^n$ 均有 $x^{\mathsf T}Ax>0$，则称 $A$ 为正定矩阵。
+\end{definition}
+
+\begin{property}[正定性判别]
+实对称矩阵 $A$ 正定当且仅当其全部特征值为正，或等价地其各阶顺序主子式均为正。
+\end{property}
+
+\section{概率统计}
+
+\subsection{随机变量}
+
+设 $X$ 为随机变量，其分布函数定义为 $F(x)=P(X\le x)$。若 $X$ 具有概率密度 $f$，则
+\begin{equation}
+  F(x)=\int_{-\infty}^{x}f(t)\,\mathrm{d}t,\qquad
+  E[X]=\int_{-\infty}^{\infty}t f(t)\,\mathrm{d}t .
+\end{equation}
+
+\subsection{大数定律}
+
+设 $X_1,X_2,\dots$ 独立同分布，且 $E[X_i]=\mu$、$D[X_i]=\sigma^2<\infty$，则对任意 $\varepsilon>0$ 有
+\begin{equation}
+  \lim_{n\to\infty}P\left(\left|\frac1n\sum_{i=1}^{n}X_i-\mu\right|<\varepsilon\right)=1 .
+\end{equation}
+
+\section{常微分方程}
+
+\subsection{一阶方程}
+
+可分离变量方程具有形式
+\begin{equation}
+  \frac{\mathrm{d}y}{\mathrm{d}x}=f(x)g(y),
+\end{equation}
+分离变量后两边积分得
+\begin{equation}
+  \int\frac{\mathrm{d}y}{g(y)}=\int f(x)\,\mathrm{d}x+C .
+\end{equation}
+一阶线性方程 $y'+P(x)y=Q(x)$ 的通解为
+\begin{equation}
+  y=\mathrm{e}^{-\int P(x)\mathrm{d}x}
+  \left(\int Q(x)\mathrm{e}^{\int P(x)\mathrm{d}x}\,\mathrm{d}x+C\right).
+\end{equation}
+
+\subsection{二阶常系数线性方程}
+
+对复系数方程 $y''+py'+qy=0$，特征方程为
+\begin{equation}
+  r^2+pr+q=0 .
+\end{equation}
+当判别式 $\Delta=p^2-4q>0$ 时，通解为 $y=C_1\mathrm{e}^{r_1x}+C_2\mathrm{e}^{r_2x}$；当 $\Delta=0$ 时，通解为 $y=(C_1+C_2x)\mathrm{e}^{rx}$；当 $\Delta<0$ 时，通解为
+\begin{equation}
+  y=\mathrm{e}^{\alpha x}\left(C_1\cos\beta x+C_2\sin\beta x\right),
+\end{equation}
+其中 $\alpha=-p/2$，$\beta=\sqrt{4q-p^2}/2$。
+
+\begin{example}[简谐振动方程]
+方程 $y''+\omega^2y=0$ 的通解为 $y=C_1\cos\omega x+C_2\sin\omega x$，可写成振幅与初相的形式 $y=A\cos(\omega x+\varphi)$。
+\end{example}
+
+\section{数值分析}
+
+\subsection{拉格朗日插值}
+
+给定互异节点 $x_0,x_1,\dots,x_n$ 及函数值 $y_i=f(x_i)$，拉格朗日插值多项式为
+\begin{equation}
+  L_n(x)=\sum_{i=0}^{n}y_i\ell_i(x),\qquad
+  \ell_i(x)=\prod_{\substack{0\le j\le n\\ j\neq i}}\frac{x-x_j}{x_i-x_j}.
+\end{equation}
+其余项可写为
+\begin{equation}
+  R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\prod_{i=0}^{n}(x-x_i),
+\end{equation}
+其中 $\xi$ 位于包含全部插值节点的最小闭区间内。
+
+\subsection{数值积分}
+
+复合梯形公式为
+\begin{equation}
+  \int_a^b f(x)\,\mathrm{d}x\approx\frac{h}{2}
+  \left[f(a)+2\sum_{i=1}^{n-1}f(x_i)+f(b)\right],
+\end{equation}
+复合辛普森公式为
+\begin{equation}
+  \int_a^b f(x)\,\mathrm{d}x\approx\frac{h}{3}
+  \left[f(a)+4\sum_{i=1}^{n-1}f(x_{i+1/2})+2\sum_{i=1}^{n-1}f(x_i)+f(b)\right].
+\end{equation}
+
+\begin{note}
+插值节点增多时，高次插值可能出现龙格现象；实际计算常采用分段低次插值与样条插值。
+\end{note}

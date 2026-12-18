@@ -1,0 +1,135 @@
+\chapter{化学（测试）}
+\label{chap:chemistry-test}
+
+本章用于测试模板在化学内容下的版式效果，涵盖化学热力学、化学平衡与反应动力学。
+
+\section{化学热力学}
+
+\subsection{焓与熵}
+
+恒压条件下体系吸收的热量等于焓变：
+\begin{equation}
+  \Delta H=Q_p .
+\end{equation}
+熵变定义为可逆过程中热量与温度的比值：
+\begin{equation}
+  \mathrm{d}S=\frac{\delta Q_{\mathrm{rev}}}{T} .
+\end{equation}
+孤立体系中自发过程总是朝熵增大的方向进行，即 $\Delta S_{\text{总}}\ge0$。
+
+\subsection{吉布斯自由能}
+
+恒温恒压条件下定义吉布斯自由能
+\begin{equation}
+  G=H-TS,
+\end{equation}
+其变化量为
+\begin{equation}
+  \Delta G=\Delta H-T\Delta S .
+\end{equation}
+$\Delta G<0$ 时过程自发，$\Delta G=0$ 时体系处于平衡，$\Delta G>0$ 时过程非自发。
+
+\begin{example}[水的相变]
+在 $100\,^{\circ}\mathrm{C}$、$101.3\,\mathrm{kPa}$ 下，水与蒸汽两相平衡，此时 $\Delta G=0$。
+\end{example}
+
+\section{化学平衡}
+
+\subsection{平衡常数}
+
+对一般气相反应 $aA+bB\rightleftharpoons cC+dD$，标准平衡常数定义为
+\begin{equation}
+  K^{\ominus}=\frac{(p_C/p^{\ominus})^c(p_D/p^{\ominus})^d}
+  {(p_A/p^{\ominus})^a(p_B/p^{\ominus})^b},
+\end{equation}
+它与标准吉布斯自由能变满足
+\begin{equation}
+  \Delta_rG^{\ominus}=-RT\ln K^{\ominus}.
+\end{equation}
+
+\subsection{勒夏特列原理}
+
+改变平衡体系的任一条件，平衡将向减弱这种改变的方向移动。温度升高使吸热方向有利，压力增大使气体分子数减少的方向有利。
+
+\begin{theorem}[平衡移动的判据]\label{thm:lechatelier}
+若反应商 $Q<K^{\ominus}$，则反应向正方向进行；若 $Q>K^{\ominus}$，则向逆方向进行。
+\end{theorem}
+
+\begin{proof}
+由 $\Delta_rG=\Delta_rG^{\ominus}+RT\ln Q=RT\ln(Q/K^{\ominus})$ 的符号直接判断。
+\end{proof}
+
+\section{反应动力学}
+
+\subsection{速率方程}
+
+基元反应的速率方程为
+\begin{equation}
+  r=k[A]^m[B]^n,
+\end{equation}
+其中 $k$ 为速率常数，$m,n$ 为分级数。一级反应的积分形式为
+\begin{equation}
+  \ln\frac{[A]_0}{[A]}=kt .
+\end{equation}
+
+\subsection{阿伦尼乌斯方程}
+
+速率常数随温度的变化满足
+\begin{equation}
+  k=A\,\mathrm{e}^{-E_a/(RT)},
+\end{equation}
+取对数得
+\begin{equation}
+  \ln k=\ln A-\frac{E_a}{RT}.
+\end{equation}
+作 $\ln k$ 对 $1/T$ 图，可得一直线，斜率为 $-E_a/R$。
+
+\begin{definition}[半衰期]
+反应物浓度降至初始值一半所需的时间称为半衰期。一级反应的半衰期 $t_{1/2}=\ln2/k$ 与初始浓度无关。
+\end{definition}
+
+\section{电化学基础}
+
+\subsection{能斯特方程}
+
+对电极反应 $\mathrm{Ox}+n\mathrm{e}^{-}\rightleftharpoons\mathrm{Red}$，电极电势为
+\begin{equation}
+  E=E^{\ominus}-\frac{RT}{nF}\ln\frac{a_{\mathrm{Red}}}{a_{\mathrm{Ox}}},
+\end{equation}
+$298\,\mathrm{K}$ 时常用形式为
+\begin{equation}
+  E=E^{\ominus}-\frac{0.0592}{n}\lg\frac{a_{\mathrm{Red}}}{a_{\mathrm{Ox}}}.
+\end{equation}
+
+\subsection{电解与电池}
+
+法拉第定律指出，电极上析出物质的量与通过的电量成正比：
+\begin{equation}
+  m=\frac{M}{zF}Q=\frac{M}{zF}It .
+\end{equation}
+原电池的电动势等于正极电势与负极电势之差，即 $E_{\text{池}}=E_{+}-E_{-}$。
+
+\begin{example}[丹尼尔电池]
+锌铜原电池在标准状态下 $E^{\ominus}=1.10\,\mathrm{V}$，随着反应进行，锌离子浓度升高、铜离子浓度降低，电动势逐渐下降。
+\end{example}
+
+\section{有机化学基础}
+
+\subsection{官能团与命名}
+
+常见官能团包括羟基、羰基、羧基、氨基与酯基。系统命名法先确定主链与主官能团，再按取代基位次由小到大排列。例如 $\mathrm{CH_3CH_2OH}$ 命名为乙醇，$\mathrm{CH_3COOH}$ 命名为乙酸。
+
+\subsection{反应类型}
+
+有机反应按机理可分为取代、加成、消除与重排四大类：
+
+\begin{enumerate}
+  \item 取代反应：烷烃的卤代、芳香烃的亲电取代；
+  \item 加成反应：烯烃与卤素或氢气的加成；
+  \item 消除反应：卤代烃在碱作用下脱去卤化氢生成烯烃；
+  \item 重排反应：碳正离子中间体发生骨架重排。
+\end{enumerate}
+
+\begin{note}
+有机反应的区域选择性与立体选择性由中间体稳定性与过渡态结构共同决定。
+\end{note}

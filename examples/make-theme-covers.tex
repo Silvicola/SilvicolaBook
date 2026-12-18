@@ -1,0 +1,19 @@
+% 生成第二章八套主题封面图：在项目根目录执行两遍
+%   xelatex -interaction=nonstopmode examples/make-theme-covers.tex
+% 后将生成的 make-theme-covers.pdf 改名为 figures/Ch2/theme-covers.pdf 覆盖。
+\documentclass{silvicolabook}
+\SilvicolaSetup{
+  title={SilvicolaBook\\ 书籍模板教程},
+  subtitle={A Guide to the SilvicolaBook LaTeX Class},
+  author={Silvicola}
+}
+\begin{document}
+\SilvicolaTheme{blue}\SilvicolaFrontCover
+\SilvicolaTheme{slate}\SilvicolaFrontCover
+\SilvicolaTheme{sage}\SilvicolaFrontCover
+\SilvicolaTheme{lavender}\SilvicolaFrontCover
+\SilvicolaTheme{powder}\SilvicolaFrontCover
+\SilvicolaTheme{blush}\SilvicolaFrontCover
+\SilvicolaTheme{mauve}\SilvicolaFrontCover
+\SilvicolaTheme{mocha}\SilvicolaFrontCover
+\end{document}

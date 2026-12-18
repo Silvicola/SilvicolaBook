@@ -1,0 +1,75 @@
+\chapter{主题与版式构件}
+\label{chap:layout}
+
+本章说明模板的八套主题、序言与目录、部分页、章首页与页眉页脚，以及字体与数学字体的配置方式。
+
+\section{八套莫兰迪主题}
+
+模板内置 \texttt{blue}、\texttt{slate}、\texttt{sage}、\texttt{lavender}、\texttt{powder}、\texttt{blush}、\texttt{mauve}、\texttt{mocha} 八套主题，默认为蓝灰 \texttt{blue}，每套包含底色、前景色、线条色、强调色与装饰图案。主题色同时驱动封面封底、目录页横幅、章首页横幅与部分页的装饰元素，切换主题即可整体换色。八套主题的色值与装饰图案如下：
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+主题名 & 中文名 & 底色 & 装饰图案 \\
+\midrule
+\texttt{blue}     & 蓝灰   & \texttt{\#8493A6} & 羽毛 \\
+\texttt{slate}    & 石板   & \texttt{\#586A7A} & 原子 \\
+\texttt{sage}     & 灰绿   & \texttt{\#AFC7B5} & 叶子 \\
+\texttt{lavender} & 薰衣草 & \texttt{\#D8CBE8} & 星形 \\
+\texttt{powder}   & 粉雾蓝 & \texttt{\#C9E1F0} & 云朵 \\
+\texttt{blush}    & 腮红粉 & \texttt{\#F2C6CF} & 心形 \\
+\texttt{mauve}    & 藕紫   & \texttt{\#8B8599} & 书本 \\
+\texttt{mocha}    & 摩卡   & \texttt{\#5F5148} & 咖啡杯 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+  \includegraphics[page=1,width=0.155\textwidth]{figures/Ch2/theme-covers.pdf}\hfill
+  \includegraphics[page=2,width=0.155\textwidth]{figures/Ch2/theme-covers.pdf}\hfill
+  \includegraphics[page=3,width=0.155\textwidth]{figures/Ch2/theme-covers.pdf}\hfill
+  \includegraphics[page=4,width=0.155\textwidth]{figures/Ch2/theme-covers.pdf}\\[5pt]
+  \includegraphics[page=5,width=0.155\textwidth]{figures/Ch2/theme-covers.pdf}\hfill
+  \includegraphics[page=6,width=0.155\textwidth]{figures/Ch2/theme-covers.pdf}\hfill
+  \includegraphics[page=7,width=0.155\textwidth]{figures/Ch2/theme-covers.pdf}\hfill
+  \includegraphics[page=8,width=0.155\textwidth]{figures/Ch2/theme-covers.pdf}
+  \captionof{figure}{八套主题封面：上排 blue、slate、sage、lavender；下排 powder、blush、mauve、mocha}
+  \label{fig:theme-covers}
+\end{minipage}\end{center}
+
+\section{前言、目录与部分页}
+
+\subsection{前言环境}
+
+前言由 \texttt{preface} 环境承载，标题居中排布，正文放在版心 82\% 宽的居中文本块内，且不编入目录。
+
+\subsection{目录样式}
+
+目录标题与章首页共用横幅样式：顶部两层主题色波浪、左侧圆角标签（目录页标签文字为 \texttt{Catalog}），标题本身在页面居中。目录只列出部分、章与节三级，条目字号层次分明：部分条目居中、加粗、使用中文数字且不可点击；章条目加粗、不可点击；节条目为可点击链接。
+
+\subsection{部分页}
+
+部分页使用任务完成式的居中构图：双环徽章内嵌主题图标，其下是带菱形端点的细线与 \texttt{Part I} 标签、大标题、菱形分隔线、可选导语与页底小图标。导语由 \texttt{partintro} 环境给出：
+
+\begin{maccode}[code lang=latex, code title=部分页与导语]
+\part{模板介绍}
+\begin{partintro}
+本部分详细介绍模板的版式、主题与命令。
+\end{partintro}
+\end{maccode}
+
+\section{章首页与页眉页脚}
+
+\subsection{章首页横幅}
+
+章与附录首页采用横幅式开头：顶部两层主题色波浪、左侧圆角标签写章号（附录写「附录 A」），右侧为章标题，不再放置章前图标。标题首字与标签右缘之间的距离等于页面左边缘到标签左缘的距离，标题整体不再居中；部分页与目录标题另有其排版规则。章首页不显示页眉，只保留页脚页码。
+
+\subsection{页眉页脚}
+
+正文页页眉无横线，使用宋体（霞鹜新致宋）11pt：奇数页右侧显示当前章号与章名，为链接颜色并带跳转，例如「第一章 模板总览与快速开始」；偶数页左侧显示节号与节名，为墨色。页眉位置靠近页顶，并向页面外缘各偏移 8\,mm。页脚居中为 Garamond 9.5pt 页码，附录页眉自动切换为附录编号与标题。
+
+\section{字体与数学}
+
+正文默认字号为 A4 11pt、B5 10pt，段落首行缩进两字符（\texttt{2em}）。西文正文使用 TeX Gyre Termes，无衬线使用 TeX Gyre Heros，等宽优先 Fira Code、回退 Fira Mono；数学使用 STIX Two Math，与 Termes 同属 Times 风格。中文统一使用霞鹜文楷：正文为 Regular，粗体为 Medium，宋体、楷体同族，黑体用 Medium，仿宋用 Light，中文等宽用 WenKai Mono。
+
+节标题使用浅粗体黑体，节号与节图标使用链接色，用粗体 Garamond；章标题使用文楷中等字重，与封面和横幅保持一致。页眉使用霞鹜新致宋，与正文文楷区分。目录深度固定为 1，只显示到节。
